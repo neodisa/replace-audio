@@ -18,6 +18,9 @@ exe_suffix=""
 ffmpeg_platform=()
 meson_platform=()
 case "$(uname -s)" in
+  Darwin)
+    export MACOSX_DEPLOYMENT_TARGET="${MACOSX_DEPLOYMENT_TARGET:-14.0}"
+    ;;
   MINGW*|MSYS*|UCRT*)
     exe_suffix=".exe"
     ffmpeg_platform=(--target-os=mingw32 --extra-ldflags=-static)

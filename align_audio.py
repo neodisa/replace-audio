@@ -277,10 +277,10 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--keep-tmp", action="store_true")
     parser.add_argument("--linear", action="store_true",
                         help="Использовать v2-режим: одна растяжка на весь файл")
-    parser.add_argument("--chunks", type=int, default=N_CHUNKS_DEFAULT,
-                        help=f"Сколько кусков (по умолчанию {N_CHUNKS_DEFAULT})")
+    parser.add_argument("--chunks", type=int, default=None,
+                        help=f"Сколько кусков (по умолчанию до {N_CHUNKS_DEFAULT}, по длине записи)")
     args = parser.parse_args(argv)
-    if args.chunks < 2:
+    if args.chunks is not None and args.chunks < 2:
         parser.error("--chunks должен быть не меньше 2")
 
     folder: Path = args.folder.expanduser().resolve()
@@ -336,6 +336,8 @@ def main(argv: list[str] | None = None) -> None:
         env_a_aligned = shift_env(env_a, int(round(coarse * fps)))
         dur_common = min(dur_v, len(env_a_aligned) / fps)
 
+        if args.chunks is None:
+            args.chunks = min(N_CHUNKS_DEFAULT, max(2, int(dur_common // 30)))
         if dur_common < args.chunks * 30:
             sys.exit(f"❌ Материал слишком короткий для {args.chunks} кусков по 30+ секунд.")
 
