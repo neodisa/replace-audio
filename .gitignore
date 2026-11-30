@@ -1,0 +1,19 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.build-venv/
+.pytest_cache/
+build/
+dist/
+packaging/cache/
+packaging/native/
+*.log
+*.mp4
+*.mov
+*.wav
+*.mp3
+10.05/
+Replace Audio.app/
+* alias
+_align_tmp/

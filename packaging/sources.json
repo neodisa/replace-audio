@@ -1,0 +1,5 @@
+[
+  {"file":"ffmpeg-8.1.4.tar.xz","url":"https://ffmpeg.org/releases/ffmpeg-8.1.4.tar.xz","sha256":"8155bdaf6640bfcec206d543a152832d1737a225eb64edf7d9e4f912f0f04bac"},
+  {"file":"rubberband-4.0.0.tar.bz2","url":"https://breakfastquay.com/files/releases/rubberband-4.0.0.tar.bz2","sha256":"af050313ee63bc18b35b2e064e5dce05b276aaf6d1aa2b8a82ced1fe2f8028e9"},
+  {"file":"libsndfile-1.2.2.tar.xz","url":"https://github.com/libsndfile/libsndfile/releases/download/1.2.2/libsndfile-1.2.2.tar.xz","sha256":"3799ca9924d3125038880367bf1468e53a1b7e3686a934f098b7e1d286cdb80e"}
+]
